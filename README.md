@@ -30,10 +30,10 @@ soldiers → team leaders → general. Communication is learned end-to-end insid
 - About 93k agent-steps/s on one RTX 5080; the whole training loop is a single `jax.jit`-compiled scan
 - JAX · Flax · Optax · Hydra · Weights & Biases · Docker
 
-<p align="center">
-<img src="assets/smax_battle.gif" width="370" alt="100 learned agents (blue) defeat 120 heuristic enemies (red)">
-<img src="assets/smax_hierarchy.png" width="370" alt="Communication hierarchy for 25 agents">
-</p>
+**[▶ Interactive results page](https://dragssvd.github.io/smax-hierarchical-comms/)**: hierarchy explorer, learning curves and battle replays
+
+<p align="center"><img src="assets/smax_banner.gif" width="800" alt="Left: 100 learned agents (blue) defeat 120 heuristic enemies (red). Right: win rate with the original vs the shaped reward."><br>
+<sub>Left: a won battle, learned agents in blue. Right: win rate on the outnumbered 100 v 120 map.</sub></p>
 
 </td>
 </tr>
