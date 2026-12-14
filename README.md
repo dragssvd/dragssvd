@@ -20,6 +20,24 @@ Reinforcement learning · deep learning · ML security · algorithms written fro
 
 <table>
 <tr>
+<td colspan="2" valign="top">
+
+### ⚔️ [MAGI: hierarchical messaging for multi-agent RL](https://github.com/dragssvd/smax-hierarchical-comms)
+Thesis research. Up to 100 agents per side in StarCraft-style battles ([SMAX](https://github.com/FLAIROx/JaxMARL), JAX), organised like an army:
+soldiers → team leaders → general. Communication is learned end-to-end inside recurrent MAPPO.
+- Messages travel only along the command hierarchy: 48 links instead of 600 for 25 agents
+- 97% win rate on the outnumbered 100 v 120 map after reward shaping, up from at most 24% with the original reward
+- About 93k agent-steps/s on one RTX 5080; the whole training loop is a single `jax.jit`-compiled scan
+- JAX · Flax · Optax · Hydra · Weights & Biases · Docker
+
+<p align="center">
+<img src="assets/smax_battle.gif" width="370" alt="100 learned agents (blue) defeat 120 heuristic enemies (red)">
+<img src="assets/smax_hierarchy.png" width="370" alt="Communication hierarchy for 25 agents">
+</p>
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🖼️ [Image inpainting with autoencoders](https://github.com/dragssvd/UN_Image_Inpainting_Project)
@@ -75,7 +93,24 @@ DQN, Double DQN, REINFORCE and Actor-Critic in PyTorch on CartPole and Atari.
 </tr>
 </table>
 
-## Systems programming
+## Systems programming in C
 
-- [**Heap memory allocator**](https://github.com/dragssvd/Heap-memory-allocator): `malloc`, `calloc`, `realloc` and `free` in pure C, with fences, integrity checks and page-aligned allocation.
-- [**Multithreaded game**](https://github.com/dragssvd/PUC_Simple_Multithreaded_Game): client–server terminal game in C using pthreads, semaphores and ncurses.
+### 🧠 [Heap memory allocator](https://github.com/dragssvd/Heap-memory-allocator)
+`malloc`, `calloc`, `realloc` and `free` written from scratch on top of an `sbrk`-style primitive.
+- Guard fences around every block and a checksum on its metadata detect overflows and corruption
+- First-fit reuse, coalescing of neighbouring free blocks, and memory returned to the OS when the tail is freed
+- Page-aligned variants, pointer classification and a heap validator
+- Unit tests plus a 20,000-operation randomized stress test, run under AddressSanitizer and UBSan in CI
+
+<p align="center"><img src="assets/heap_timeline.png" width="760" alt="Heap layout after each allocator call"><br>
+<sub>Real heap layout after each call, traced from the allocator</sub></p>
+
+### 🎮 [Multithreaded terminal game](https://github.com/dragssvd/PUC_Simple_Multithreaded_Game)
+Real-time multiplayer game: up to 4 player processes and beast threads in one maze.
+- Processes communicate through POSIX shared memory (`shm_open`, `mmap`), one slot per player
+- Process-shared semaphores give each player one move per 200 ms round, so a slow client never blocks a round
+- Beasts are pthreads stepping in lockstep with the server, with all writes to the board under a single mutex
+- ncurses rendering, with each player seeing only a 5×5 window around them
+
+<p align="center"><img src="assets/game_map.png" width="560" alt="Game maze"><br>
+<sub>The game's maze, rendered from its map file</sub></p>
