@@ -2,7 +2,7 @@
 
 <p align="center">
 AI &amp; Machine Learning · Lodz University of Technology<br>
-Reinforcement learning · deep learning · ML security · algorithms written from scratch
+Reinforcement learning · Deep learning · ML security · Algorithms written from scratch
 </p>
 
 <p align="center">
